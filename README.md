@@ -1,26 +1,21 @@
 # SMS Spam Detection System
 
-A complete end-to-end machine learning project that detects whether an SMS message is **spam** or **ham** using Python, scikit-learn, NLTK, and Streamlit.
+Machine learning project that detects whether an SMS message is **spam** or **ham** using Python, scikit-learn, NLTK, and Streamlit.
 
 ## Features
 
-- Multinomial Naive Bayes classifier for spam detection
+- Naive Bayes classifier for spam detection
 - TF-IDF feature extraction with unigram and bigram features
-- Text preprocessing: lowercasing, tokenization, stopword removal, and stemming
-- Dataset loading from the UCI SMS Spam Collection with an offline fallback sample
-- Train-test split, hyperparameter tuning, evaluation, and model persistence
+- Text preprocessing: lowercasing, tokenization, stopword removal, and stemming/lemmatization
+- Dataset Collection from Kaggle
+- Train-test split, Model Training, evaluation
 - Saved model artifacts using Pickle
-- Professional Streamlit interface with custom CSS
-- Dark/light mode toggle
+- Professional Streamlit interface
 - Real-time SMS prediction with confidence score
-- Color-coded prediction result
-- Sample message testing
 - Model performance dashboard
 - Data insight charts and dataset preview
 
 ## Dataset
-
-The training pipeline tries to download the public **SMS Spam Collection Dataset** from the UCI Machine Learning Repository. If the download is unavailable, the project creates a compact fallback dataset so the pipeline remains runnable offline.
 
 Expected dataset format:
 
@@ -34,14 +29,12 @@ spam,Congratulations! You won a free prize.
 
 ```text
 SMS-Spam-Detection/
-├── app.py
-├── train_model.py
-├── preprocess.py
 ├── requirements.txt
 ├── README.md
 ├── .gitignore
 ├── data/
 │   └── spam.csv
+│   └── preprocessed.csv
 ├── models/
 │   ├── model.pkl
 │   ├── vectorizer.pkl
@@ -51,7 +44,9 @@ SMS-Spam-Detection/
 │   ├── logo.png
 │   └── styles.css
 └── notebooks/
-    └── experimentation.ipynb
+    └── analysis.ipynb
+    └── preprocessing.ipynb
+    └── model_training.ipynb
 ```
 
 ## Installation
@@ -61,21 +56,6 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 ```
-
-## Train The Model
-
-```bash
-python train_model.py
-```
-
-This command:
-
-- Loads or downloads the dataset
-- Cleans duplicate and invalid records
-- Applies reusable text preprocessing
-- Tunes the Naive Bayes smoothing parameter
-- Evaluates accuracy, precision, recall, F1 score, confusion matrix, and classification report
-- Saves artifacts to the `models/` directory
 
 ## Run The Streamlit App
 
@@ -87,11 +67,26 @@ Open the local URL shown by Streamlit in your browser.
 
 ## Screenshots
 
-Add screenshots here after running the app:
-
-- Landing and prediction page
-- Model performance dashboard
-- Data insights page
+<table>
+  <tr>
+    <td align="center">
+      <h3>🚀 Landing & Prediction Page</h3>
+      <img src="assets/images/landing_page.png" alt="Landing Page" width="80%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <h3>📊 Model Performance Dashboard</h3>
+      <img src="assets/images/dashboard.png" alt="Model Performance Dashboard" width="80%">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <h3>📈 Data Insights Page</h3>
+      <img src="assets/images/data_insight.png" alt="Data Insights Page" width="80%">
+    </td>
+  </tr>
+</table>
 
 ## Technologies Used
 
@@ -103,15 +98,6 @@ Add screenshots here after running the app:
 - Streamlit
 - Pickle
 
-## Future Improvements
-
-- Add larger production-grade datasets
-- Compare Naive Bayes with Logistic Regression, Linear SVM, and transformer models
-- Add model explainability with top spam-indicative terms
-- Add experiment tracking
-- Deploy to Streamlit Community Cloud
-- Add automated tests and CI checks
-
 ## Academic And Portfolio Notes
 
-This project is structured for GitHub, LinkedIn, resume, and academic demonstrations. It includes a reproducible training pipeline, modular preprocessing, persisted ML artifacts, interactive dashboards, and a professional web interface.
+A comprehensive end-to-end machine learning project built for GitHub, LinkedIn, resume, and academic presentations. The project includes ML training workflow, scalable preprocessing modules, saved ML models and artifacts, interactive dashboards, and a user-friendly web interface for deployment and demonstration.
